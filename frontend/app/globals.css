@@ -543,3 +543,12 @@ table.fields td { padding: 4px; vertical-align: top; }
   .section-head { align-items:flex-start; flex-direction:column; }
   .mobile-nav-group { grid-template-columns:1fr; }
 }
+
+
+/* Service API failure state: distinguish unavailable API from an empty catalogue. */
+.service-error { display:flex; align-items:flex-start; gap:18px; margin:24px 0; padding:24px; border:1px solid #f1d7b8; border-radius:20px; background:linear-gradient(135deg,rgba(255,247,235,.95),rgba(255,252,247,.9)); color:#513b25; }
+.service-error-icon { display:grid; place-items:center; flex:0 0 42px; width:42px; height:42px; border-radius:14px; background:#f7e4ca; color:#9a5b17; font-size:1.35rem; font-weight:900; }
+.service-error h2 { margin:0 0 7px; font-size:1.12rem; }
+.service-error p { margin:0; line-height:1.9; color:#765d43; }
+.service-error-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+@media (max-width:560px) { .service-error { padding:17px; gap:12px; } .service-error-icon { flex-basis:34px; width:34px; height:34px; } }
