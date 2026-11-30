@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Faq from "@/components/Faq";
 import HeroPlot from "@/components/HeroPlot";
+import ScienceMotion from "@/components/ScienceMotion";
 import { Book, Compass, ICONS } from "@/components/Icons";
 import { AcademicArt, TechArt } from "@/components/ServiceArt";
 import { AnovaTable } from "@/components/SampleTables";
@@ -36,6 +37,7 @@ export default async function Home() {
             سفارش را ثبت کنید، هزینه را بعد از بررسی می‌گیرید و با یک کد پیگیری مراحل کار را می‌بینید.
             برای سفارش نیازی به ثبت‌نام نیست.
           </p>
+          <ScienceMotion />
           <div className="cta-row">
             <Link className="btn warm" href="/services">انتخاب خدمت</Link>
             <Link className="btn outline-light" href="/tools/test-selector">کدام آزمون آماری؟</Link>
