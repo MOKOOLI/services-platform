@@ -32,7 +32,8 @@ export default async function Home() {
             <Link className="btn warm" href="/services">انتخاب خدمت</Link>
             <Link className="btn outline-light" href="/tools/test-selector">کدام آزمون آماری؟</Link>
           </div>
-          <div className="hero-assurances"><span>✓ بدون نیاز به ثبت‌نام</span><span>✓ بررسی و اعلام هزینه پیش از شروع</span><span>✓ پیگیری با کد اختصاصی</span></div>\n          <TrackBox light />
+          <div className="hero-assurances"><span>✓ بدون نیاز به ثبت‌نام</span><span>✓ بررسی و اعلام هزینه پیش از شروع</span><span>✓ پیگیری با کد اختصاصی</span></div>
+          <TrackBox light />
         </div>
         <HeroPlot />
       </section>
