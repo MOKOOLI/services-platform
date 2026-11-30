@@ -652,3 +652,51 @@ table.fields td { padding: 4px; vertical-align: top; }
 @media (prefers-reduced-motion: reduce) {
   .hero, .hero::before, .hero::after, .plot-orbit, .node-a, .node-b, .node-c { animation: none !important; }
 }
+
+
+/* Animated service illustrations: academic charts + bioinformatics network. */
+.svc-art { position: relative; isolation: isolate; }
+.svc-art::before {
+  content: "";
+  position: absolute;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  z-index: -1;
+  background: radial-gradient(circle, rgba(58,153,116,.13), transparent 68%);
+  animation: afra-art-glow 5s ease-in-out infinite alternate;
+}
+.svc-art::after {
+  content: "AFRA  /  RESEARCH VISUALS";
+  position: absolute;
+  bottom: 4px;
+  inset-inline-end: 8px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  color: var(--muted);
+  opacity: .62;
+}
+.art-bar { transform-box: fill-box; transform-origin: bottom; animation: afra-bar-rise .85s cubic-bezier(.2,.8,.2,1) both; }
+.art-bar:nth-of-type(2) { animation-delay: .12s; }
+.art-bar:nth-of-type(3) { animation-delay: .24s; }
+.art-bar:nth-of-type(4) { animation-delay: .36s; }
+.art-sig { stroke-dasharray: 240; stroke-dashoffset: 240; animation: afra-line-draw 1.3s ease-out .45s forwards; }
+.art-node { transform-box: fill-box; transform-origin: center; animation: afra-node-pulse 2.8s ease-in-out infinite; }
+.art-node:nth-of-type(2n) { animation-delay: .6s; }
+.art-link { stroke-dasharray: 5 7; animation: afra-network-flow 7s linear infinite; }
+.art-roc { stroke-dasharray: 180; stroke-dashoffset: 180; animation: afra-line-draw 1.4s ease-out .4s forwards; }
+.art-roc-fill { transform-box: fill-box; transform-origin: bottom; animation: afra-fill-in 1s ease-out .7s both; }
+.svc:hover .art-bar { animation-duration: .55s; }
+.svc:hover .art-node { animation-duration: 1.5s; }
+.steps li::before { transition: transform .35s ease, box-shadow .35s ease, background .35s ease; }
+.steps li:hover::before { transform: translateY(-4px) scale(1.06); box-shadow: 0 10px 26px rgba(38,124,91,.16); }
+@keyframes afra-bar-rise { from { transform: scaleY(.05); opacity: .25; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes afra-line-draw { to { stroke-dashoffset: 0; } }
+@keyframes afra-network-flow { to { stroke-dashoffset: -84; } }
+@keyframes afra-fill-in { from { opacity: 0; transform: scaleY(.15); } to { opacity: .22; transform: scaleY(1); } }
+@keyframes afra-art-glow { from { transform: scale(.86); opacity: .55; } to { transform: scale(1.12); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .svc-art::before, .art-bar, .art-sig, .art-node, .art-link, .art-roc, .art-roc-fill { animation: none !important; stroke-dashoffset: 0; transform: none; }
+  .steps li::before { transition: none; }
+}
