@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { Close, Menu } from "@/components/Icons";
 import Mark from "@/components/Mark";
 import ThemeToggle from "@/components/ThemeToggle";
-import { NAV } from "@/lib/nav";
 
 const MENUS = [
   { label: "خدمات و سفارش", items: [
@@ -39,7 +38,6 @@ export default function Header({ name }: { name: string }) {
   const active = (href: string) => path === href || path.startsWith(href + "/");
   return (
     <header className="site-header">
-      <a className="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
       <div className="wrap header-bar">
         <Link href="/" className="brand" aria-label={name + " - صفحهٔ اصلی"}><Mark /><span>{name}</span></Link>
         <nav className="nav-desktop" aria-label="منوی اصلی">
@@ -74,7 +72,6 @@ export default function Header({ name }: { name: string }) {
               {menu.items.map((item) => <Link key={item.href} href={item.href} className={active(item.href) ? "active" : ""}>{item.title}</Link>)}
             </div>
           ))}
-          {NAV.length === 0 ? null : null}
         </nav>
       )}
     </header>
