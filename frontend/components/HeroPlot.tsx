@@ -35,6 +35,7 @@ export default function HeroPlot() {
 
   return (
     <figure className="plot">
+      <div className="plot-orbit" aria-hidden="true"><span className="orbit-core" /><i className="orbit-node node-a" /><i className="orbit-node node-b" /><i className="orbit-node node-c" /><span className="orbit-caption">SCIENCE · DATA · INSIGHT</span></div>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="نمونه‌ی نمودار پراکندگی همراه با خط برازش و بازه‌ی اطمینان">
         <g className="plot-grid">
           {Array.from({ length: 7 }, (_, k) => <line key={`h${k}`} x1={L} x2={R} y1={T + 4 + k * 53} y2={T + 4 + k * 53} />)}

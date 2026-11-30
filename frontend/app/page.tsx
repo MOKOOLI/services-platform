@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Faq from "@/components/Faq";
 import HeroPlot from "@/components/HeroPlot";
+import ScienceMotion from "@/components/ScienceMotion";
 import { Book, Compass, ICONS } from "@/components/Icons";
 import { AcademicArt, TechArt } from "@/components/ServiceArt";
 import { AnovaTable } from "@/components/SampleTables";
@@ -18,20 +19,30 @@ function choices(t: ProductType) {
 }
 
 export default async function Home() {
-  const types = await getProductTypes();
+  let types: ProductType[] = [];
+  let servicesUnavailable = false;
+  try {
+    types = await getProductTypes();
+  } catch (error) {
+    servicesUnavailable = true;
+    console.error("[home-page] Failed to load product types:", error);
+  }
   return (
     <>
       <section className="hero">
         <div className="hero-copy">
+          <span className="hero-eyebrow"><i /> همراه مطمئن پروژه‌های علمی و داده‌محور</span>
           <h1>تحلیل آماری و پروژه‌های داده، با پیگیری شفاف از ثبت تا تحویل</h1>
           <p className="lead">
             سفارش را ثبت کنید، هزینه را بعد از بررسی می‌گیرید و با یک کد پیگیری مراحل کار را می‌بینید.
             برای سفارش نیازی به ثبت‌نام نیست.
           </p>
+          <ScienceMotion />
           <div className="cta-row">
             <Link className="btn warm" href="/services">انتخاب خدمت</Link>
             <Link className="btn outline-light" href="/tools/test-selector">کدام آزمون آماری؟</Link>
           </div>
+          <div className="hero-assurances"><span>✓ بدون نیاز به ثبت‌نام</span><span>✓ بررسی و اعلام هزینه پیش از شروع</span><span>✓ پیگیری با کد اختصاصی</span></div>
           <TrackBox light />
         </div>
         <HeroPlot />
@@ -45,10 +56,10 @@ export default async function Home() {
           </div>
           <Link href="/services" className="more">مشاهده‌ی همه و جست‌وجو</Link>
         </div>
-        {types.length === 0 ? (
-          <div className="notice">
-            خدمت‌ها بارگذاری نشد. اگر سایت تازه باز شده، چند ثانیه صبر کنید و صفحه را دوباره باز کنید.
-          </div>
+        {servicesUnavailable ? (
+          <div className="notice">فهرست خدمات موقتاً در دسترس نیست. می‌توانید از صفحهٔ <Link href="/services">همهٔ خدمات</Link> دوباره تلاش کنید یا <Link href="/contact">با ما تماس بگیرید</Link>.</div>
+        ) : types.length === 0 ? (
+          <div className="notice">در حال حاضر خدمتی برای نمایش ثبت نشده است.</div>
         ) : (
           <ul className="svc-list">
             {types.map((t) => {
